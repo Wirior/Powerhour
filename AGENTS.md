@@ -16,7 +16,7 @@
 - Clips/long videos/bookends are separate tables; start/end clips belong to a category (`category_bookends`). Why: user wants a simple schema.
 - Playback is recorded one row per item started in `play_events`; cross-user popularity must be read through the `popular_items` security-definer function, never by selecting other users' rows.
 - Roles live in `user_roles` with `has_role()`; the first user to sign up becomes admin via trigger. Writes are admin-only by RLS.
-- Email login is a temporary stand-in; planned replacement is Gamma (Chalmers IT) via OIDC.
+- Login is Gamma (Chalmers IT) only, via server-side OIDC + PKCE in `src/lib/gamma.server.ts` (routes `/auth/gamma`, `/auth/gamma/callback`, `/auth/klar`); it finds/creates the Supabase user by email and hands the browser a magic-link token hash to redeem with `verifyOtp`. Why: Supabase has no Gamma provider. Needs `GAMMA_CLIENT_ID`, `GAMMA_CLIENT_SECRET`, `SUPABASE_SERVICE_ROLE_KEY` (optional `GAMMA_ISSUER`, `GAMMA_REDIRECT_URI`).
 - Clip tags live in `tags` (per category, optional `exclusive_group`) + `clip_tags`; tag filtering is part of the pure `buildPlaylist`. Why: tags differ per category and some are mutually exclusive.
 - Upload drafts keep category-scoped tag IDs and save their clip_tags before reporting success; clear tags on category change to prevent cross-category assignments.
 - Upload search keeps keyboard focus in its combobox with an active result; the upload queue and detail panel scroll independently to keep batch editing stable.

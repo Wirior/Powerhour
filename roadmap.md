@@ -10,7 +10,7 @@
 - [x] Admin: uppladdningsguide, kategorier, start/slut, innehåll
 - [x] Spelhistorik: blickfånget roterar mellan senaste/spelade/populära powerhours
 - [x] Taggar per kategori (admin, uteslutande grupper, taggmoln vid slumpning)
-- [ ] Inloggning via Gamma — väntar på klient-id/hemlighet från Gamma
+- [ ] Inloggning via Gamma — OIDC-flödet är byggt, e-postinloggning borttagen; väntar på klient-id/hemlighet från Gamma
 - [ ] Import av befintliga klipp från database.json — väntar på att filerna laddas upp
 - [x] Docker-paket för powerhour.chalmers.it (deploy/)
 - [ ] Gamma-inloggning i egen drift — väntar på klient-id/hemlighet från Gamma
