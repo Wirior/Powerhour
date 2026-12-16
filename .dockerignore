@@ -1,0 +1,8 @@
+node_modules
+.output
+dist
+.git
+.lovable
+deploy/data
+deploy/.env
+.env

@@ -1,0 +1,17 @@
+# Roadmap
+- [x] Pilnavigation i Mello-sökning och separat rullning i uppladdningskön
+- [x] Prioritera aktuell video vid hopp och begränsa nästa klipps förladdning; verifierat med verklig uppspelning och 13 tester
+- [x] Taggval vid uppladdning och Enter mellan titel, artist, år och rating
+- [x] Databas + lagring (kategorier, klipp, start/slut, långform, roller, Mello-lista 1286 låtar)
+- [x] Design (mörk, turkos #09cdda)
+- [x] Startsida/bibliotek (Plex-stil)
+- [x] Spelare (segmenterad tidslinje, genvägar)
+- [x] Slumpa powerhour + tester
+- [x] Admin: uppladdningsguide, kategorier, start/slut, innehåll
+- [x] Spelhistorik: blickfånget roterar mellan senaste/spelade/populära powerhours
+- [x] Taggar per kategori (admin, uteslutande grupper, taggmoln vid slumpning)
+- [ ] Inloggning via Gamma — väntar på klient-id/hemlighet från Gamma
+- [ ] Import av befintliga klipp från database.json — väntar på att filerna laddas upp
+- [x] Docker-paket för powerhour.chalmers.it (deploy/)
+- [ ] Gamma-inloggning i egen drift — väntar på klient-id/hemlighet från Gamma
+- [x] Buffra nästa klipp under autoplay-nedräkningen
