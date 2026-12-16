@@ -5,7 +5,7 @@ import { AlertTriangle, Camera, Check, Loader2, Trash2, Upload } from "lucide-re
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
-import { BUCKET, captureFrame, formatDuration, guessFromFilename, libraryQuery, probeVideo, safeKey, type Library } from "@/lib/media";
+import { BUCKET, captureFrame, formatDuration, guessFromFilename, libraryQuery, probeVideo, safeKey, uploadVideo, type Library } from "@/lib/media";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -109,8 +109,7 @@ function UploadWizard({ lib }: { lib: Library }) {
     let insertedClipId: string | undefined;
     try {
       const base = `${d.kind}/${crypto.randomUUID()}-${safeKey(d.file.name)}`;
-      const up = await supabase.storage.from(BUCKET).upload(base, d.file, { contentType: d.file.type || "video/mp4" });
-      if (up.error) throw up.error;
+      await uploadVideo(base, d.file);
       uploadedPaths.push(base);
       let thumbPath: string | null = null;
       if (d.thumb) {
