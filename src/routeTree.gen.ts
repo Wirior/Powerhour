@@ -16,6 +16,9 @@ import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedBibliotekRouteImport } from './routes/_authenticated/bibliotek'
 import { Route as AuthenticatedKlippRouteImport } from './routes/_authenticated/klipp'
 import { Route as AuthenticatedSlumpaRouteImport } from './routes/_authenticated/slumpa'
+import { Route as AuthGammaRouteImport } from './routes/auth_.gamma'
+import { Route as AuthKlarRouteImport } from './routes/auth_.klar'
+import { Route as AuthGammaCallbackRouteImport } from './routes/auth_.gamma_.callback'
 import { Route as AuthenticatedSpelaKindIdRouteImport } from './routes/_authenticated/spela.$kind.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -52,6 +55,21 @@ const AuthenticatedSlumpaRoute = AuthenticatedSlumpaRouteImport.update({
   path: '/slumpa',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthGammaRoute = AuthGammaRouteImport.update({
+  id: '/auth_/gamma',
+  path: '/auth/gamma',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthKlarRoute = AuthKlarRouteImport.update({
+  id: '/auth_/klar',
+  path: '/auth/klar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthGammaCallbackRoute = AuthGammaCallbackRouteImport.update({
+  id: '/auth_/gamma_/callback',
+  path: '/auth/gamma/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedSpelaKindIdRoute =
   AuthenticatedSpelaKindIdRouteImport.update({
     id: '/spela/$kind/$id',
@@ -66,6 +84,9 @@ export interface FileRoutesByFullPath {
   '/bibliotek': typeof AuthenticatedBibliotekRoute
   '/klipp': typeof AuthenticatedKlippRoute
   '/slumpa': typeof AuthenticatedSlumpaRoute
+  '/auth/gamma': typeof AuthGammaRoute
+  '/auth/klar': typeof AuthKlarRoute
+  '/auth/gamma/callback': typeof AuthGammaCallbackRoute
   '/spela/$kind/$id': typeof AuthenticatedSpelaKindIdRoute
 }
 export interface FileRoutesByTo {
@@ -75,6 +96,9 @@ export interface FileRoutesByTo {
   '/bibliotek': typeof AuthenticatedBibliotekRoute
   '/klipp': typeof AuthenticatedKlippRoute
   '/slumpa': typeof AuthenticatedSlumpaRoute
+  '/auth/gamma': typeof AuthGammaRoute
+  '/auth/klar': typeof AuthKlarRoute
+  '/auth/gamma/callback': typeof AuthGammaCallbackRoute
   '/spela/$kind/$id': typeof AuthenticatedSpelaKindIdRoute
 }
 export interface FileRoutesById {
@@ -86,6 +110,9 @@ export interface FileRoutesById {
   '/_authenticated/bibliotek': typeof AuthenticatedBibliotekRoute
   '/_authenticated/klipp': typeof AuthenticatedKlippRoute
   '/_authenticated/slumpa': typeof AuthenticatedSlumpaRoute
+  '/auth_/gamma': typeof AuthGammaRoute
+  '/auth_/klar': typeof AuthKlarRoute
+  '/auth_/gamma_/callback': typeof AuthGammaCallbackRoute
   '/_authenticated/spela/$kind/$id': typeof AuthenticatedSpelaKindIdRoute
 }
 export interface FileRouteTypes {
@@ -97,6 +124,9 @@ export interface FileRouteTypes {
     | '/bibliotek'
     | '/klipp'
     | '/slumpa'
+    | '/auth/gamma'
+    | '/auth/klar'
+    | '/auth/gamma/callback'
     | '/spela/$kind/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -106,6 +136,9 @@ export interface FileRouteTypes {
     | '/bibliotek'
     | '/klipp'
     | '/slumpa'
+    | '/auth/gamma'
+    | '/auth/klar'
+    | '/auth/gamma/callback'
     | '/spela/$kind/$id'
   id:
     | '__root__'
@@ -116,6 +149,9 @@ export interface FileRouteTypes {
     | '/_authenticated/bibliotek'
     | '/_authenticated/klipp'
     | '/_authenticated/slumpa'
+    | '/auth_/gamma'
+    | '/auth_/klar'
+    | '/auth_/gamma_/callback'
     | '/_authenticated/spela/$kind/$id'
   fileRoutesById: FileRoutesById
 }
@@ -123,6 +159,9 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  AuthGammaRoute: typeof AuthGammaRoute
+  AuthKlarRoute: typeof AuthKlarRoute
+  AuthGammaCallbackRoute: typeof AuthGammaCallbackRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -176,6 +215,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSlumpaRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/auth_/gamma': {
+      id: '/auth_/gamma'
+      path: '/auth/gamma'
+      fullPath: '/auth/gamma'
+      preLoaderRoute: typeof AuthGammaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth_/klar': {
+      id: '/auth_/klar'
+      path: '/auth/klar'
+      fullPath: '/auth/klar'
+      preLoaderRoute: typeof AuthKlarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth_/gamma_/callback': {
+      id: '/auth_/gamma_/callback'
+      path: '/auth/gamma/callback'
+      fullPath: '/auth/gamma/callback'
+      preLoaderRoute: typeof AuthGammaCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/spela/$kind/$id': {
       id: '/_authenticated/spela/$kind/$id'
       path: '/spela/$kind/$id'
@@ -209,6 +269,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  AuthGammaRoute: AuthGammaRoute,
+  AuthKlarRoute: AuthKlarRoute,
+  AuthGammaCallbackRoute: AuthGammaCallbackRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
