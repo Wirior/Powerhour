@@ -159,3 +159,32 @@ export const recentPlaysQuery = (userId: string | undefined) =>
     },
     staleTime: 30_000,
   });
+
+/**
+ * Upload a video in chunks over the resumable (TUS) endpoint. Each chunk is its own
+ * request, so large files survive proxy timeouts and short connection drops.
+ */
+export async function uploadVideo(path: string, file: File): Promise<void> {
+  const { Upload } = await import("tus-js-client");
+  const url: string = import.meta.env["VITE_SUPABASE_URL"];
+  const apikey: string = import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
+  await new Promise<void>((resolve, reject) => {
+    const upload = new Upload(file, {
+      endpoint: `${url.replace(/\/+$/, "")}/storage/v1/upload/resumable`,
+      chunkSize: 6 * 1024 * 1024, // Supabase Storage requires exactly 6 MB chunks
+      retryDelays: [0, 3000, 5000, 10000, 20000],
+      uploadDataDuringCreation: true,
+      storeFingerprintForResuming: false,
+      headers: { apikey },
+      metadata: { bucketName: BUCKET, objectName: path, contentType: file.type || "video/mp4" },
+      // Read the session per request: a long upload can outlive the access token.
+      onBeforeRequest: async (req) => {
+        const { data } = await supabase.auth.getSession();
+        if (data.session) req.setHeader("Authorization", `Bearer ${data.session.access_token}`);
+      },
+      onError: reject,
+      onSuccess: () => resolve(),
+    });
+    upload.start();
+  });
+}
